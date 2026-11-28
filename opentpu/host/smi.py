@@ -90,6 +90,16 @@ def pcie_link(dev: str, which: str = "current") -> str | None:
     return f"{sp} x{wd}"
 
 
+def transport_link(t) -> str | None:
+    """The link from the transport itself where sysfs has none: '8.0 GT/s x4' from a transport with pcie_link() (the
+    SQRL FK's on Windows, boards/sqrl-fk/host/sqrlfk.py: Windows' PnP properties); None otherwise."""
+    f = getattr(t, "pcie_link", None)
+    try:
+        return f() if callable(f) else None
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------------------------ sampling
 def query(t, dev: str, interval: float = 0.2, prev: dict | None = None,
           power_json=POWER_JSON, sleep=time.sleep, i2c: bool = True, bmc: bool = True,
@@ -101,7 +111,7 @@ def query(t, dev: str, interval: float = 0.2, prev: dict | None = None,
     d = {"device": dev, "time": time.time(), "id": ident, "ok": ident == R.ID_OTPU,
          "link": "ok" if ident == R.ID_OTPU else
          "down (registers read 0xffffffff)" if ident == 0xFFFFFFFF else
-         f"no openTPU (ID {ident:#010x})", "pcie": pcie_link(dev)}
+         f"no openTPU (ID {ident:#010x})", "pcie": pcie_link(dev) or transport_link(t)}
     if not d["ok"]:
         bcu = bcu_state(t, bmc, sysmon, track, dev=dev) if ident == FENCED else None
         if bcu is not None:                     # a BCU1525 image in SAFE: the board's side
@@ -118,6 +128,8 @@ def query(t, dev: str, interval: float = 0.2, prev: dict | None = None,
              calib=i["calib"], status=i["status"], running=i["running"], caps=i["caps"],
              caps2=i["caps2"], temp_c=i["temp_c"])
     tg = i.get("target")
+    # the memory's kind for the Link row: the target's (HBM2 on the SQRL FK33 / FK35), else DDR3 (ddr_name)
+    d["mem"] = str(tg.platform["mem"]).upper() if tg is not None and tg.platform.get("mem") else None
     if b.v2:
         s0 = prev if prev else b.snapshot()
         if not prev:
@@ -433,7 +445,8 @@ def _gen(pcie: str | None) -> str:
     """'2.5 GT/s PCIe x8' -> 'PCIe Gen1 x8'."""
     if not pcie:
         return "PCIe n/a"
-    gen = {"2.5": "Gen1", "5.0": "Gen2", "5": "Gen2", "8.0": "Gen3", "8": "Gen3"}
+    gen = {"2.5": "Gen1", "5.0": "Gen2", "5": "Gen2", "8.0": "Gen3", "8": "Gen3", "16.0": "Gen4", "16": "Gen4",
+           "32.0": "Gen5", "32": "Gen5"}
     sp, _, wd = pcie.partition(" x")
     return f"PCIe {gen.get(sp.split()[0], sp)} x{wd}" if wd else pcie
 
@@ -443,9 +456,11 @@ def bus_id(dev: str) -> str:
     return p.resolve().name if p.exists() else "n/a"
 
 
-def ddr_name(mts: int | None) -> str:
-    """"DDR3-1066" from the bitstream's DDR_MTS register, "DDR3" when it does not have one."""
-    return f"DDR3-{mts}" if mts else "DDR3"
+def ddr_name(mts: int | None, mem: str | None = None) -> str:
+    """"DDR3-1066" from the bitstream's DDR_MTS register, "DDR3" when it does not have one; `mem` the target's memory
+    in place of DDR3 ("HBM2-1800" on the SQRL FK33 / FK35)."""
+    kind = mem or "DDR3"
+    return f"{kind}-{mts}" if mts else kind
 
 
 # capability bits shown in the default table (docs/observability.md CAPS); order is the
@@ -596,7 +611,7 @@ def table(devs: list[dict], history: dict | None = None) -> str:
         else:
             temp = "n/a" if d["temp_c"] is None else f"{d['temp_c']:.0f} °C"
             out.append(_kv("Link", _gen(d.get("pcie")),
-                           f"{ddr_name(bs.get('ddr_mts'))} ch0 {'ok' if c0 else 'FAIL'}  "
+                           f"{ddr_name(bs.get('ddr_mts'), d.get('mem'))} ch0 {'ok' if c0 else 'FAIL'}  "
                            f"ch1 {'ok' if c1 else 'FAIL'}",
                            f"Temp {temp}"))
         pw, ms = d.get("power"), d.get("measured") or {}
