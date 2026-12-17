@@ -1,0 +1,442 @@
+sudo ./QFirehose -f update/firehose/
+[000.000]: Version: QFirehose_Linux_Android_V1.8.2
+[000.000]: Builded: Dec  1 2026 15:10:08
+[000.000]: Cann't find md5.txt in update/firehose, Please check it!
+[000.001]: find 'update/firehose/prog_firehose_sdx35.elf'
+[000.001]: find_firehose_mbn prog_firehose_sdx35.elf
+[000.001]: main prog_firehose_sdx35.elf
+[000.001]: [1] /sys/bus/usb/devices/2-2 2c7c/316/515
+[000.001]: qusb_read_speed_atime speed: 480, st_atime: 20261201_15:15:12
+[000.001]: P: /dev/bus/usb/002/007 idVendor=2c7c idProduct=0316
+[000.001]: C: /dev/bus/usb/002/007 bNumInterfaces: 4
+[000.001]: I: If#= 0 Alt= 0 #EPs= 2 Cls=ff Sub=ff Prot=30
+[000.001]: E: Ad=01 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: E: Ad=81 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: I: If#= 1 Alt= 0 #EPs= 2 Cls=ff Sub=00 Prot=00
+[000.001]: E: Ad=82 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: E: Ad=02 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: I: If#= 2 Alt= 0 #EPs= 3 Cls=ff Sub=ff Prot=40
+[000.001]: E: Ad=84 Atr=03 MxPS= 10 Ivl=9ms
+[000.001]: E: Ad=83 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: E: Ad=03 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: I: If#= 3 Alt= 0 #EPs= 3 Cls=ff Sub=ff Prot=50
+[000.001]: E: Ad=86 Atr=03 MxPS= 8 Ivl=9ms
+[000.001]: E: Ad=85 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: E: Ad=04 Atr=02 MxPS= 512 Ivl=0ms
+[000.001]: tmp=/sys/bus/usb/devices/usb2/../driver, driver=../../../../bus/pci/drivers/ehci-pci
+[000.001]: qusb_noblock_open port_name = /dev/ttyUSB0
+[001.005]: poll_wait events=POLLIN msec=1000 timeout
+[001.005]: switch to 'Emergency download mode'
+[001.011]: successful, wait module reboot
+[002.031]: fail to fopen /sys/bus/usb/devices/2-2/uevent, errno: 2 (No such file or directory)
+[003.032]: P: /dev/bus/usb/002/008 idVendor=05c6 idProduct=9008
+[003.032]: C: /dev/bus/usb/002/008 bNumInterfaces: 1
+[003.032]: I: If#= 0 Alt= 0 #EPs= 2 Cls=ff Sub=ff Prot=11
+[003.032]: E: Ad=81 Atr=02 MxPS= 512 Ivl=0ms
+[003.032]: E: Ad=01 Atr=02 MxPS= 512 Ivl=0ms
+[003.032]: tmp=/sys/bus/usb/devices/usb2/../driver, driver=../../../../bus/pci/drivers/ehci-pci
+[003.032]: usbfs_is_kernel_driver_alive find interface 0 has match the driver qcserial
+[003.034]: usbfs_detach_kernel_driver detach kernel driver success
+[003.034]: sahara_main full_path:update/firehose/prog_firehose_sdx35.elf
+[003.038]: <=== Q_SAHARA_ONE
+[003.038]: Q_SAHARA_TWO ===>
+[003.046]: <=== Q_SAHARA_EIGHTEEN
+[003.046]: 0x0000000d 0x00000000 0x00000040
+[003.049]: <=== Q_SAHARA_EIGHTEEN
+[003.049]: 0x0000000d 0x00000034 0x00000040
+[003.051]: <=== Q_SAHARA_EIGHTEEN
+[003.051]: 0x0000000d 0x00000074 0x00001000
+[003.084]: <=== Q_SAHARA_EIGHTEEN
+[003.084]: 0x0000000d 0x00001074 0x0000028c
+[003.091]: <=== Q_SAHARA_EIGHTEEN
+[003.091]: 0x0000000d 0x00001300 0x00000040
+[003.094]: <=== Q_SAHARA_EIGHTEEN
+[003.094]: 0x0000000d 0x00001334 0x00000180
+[003.099]: <=== Q_SAHARA_EIGHTEEN
+[003.099]: 0x0000000d 0x0002d300 0x00002eb0
+[003.110]: <=== Q_SAHARA_EIGHTEEN
+[003.110]: 0x0000000d 0x00002000 0x00011000
+[003.118]: <=== Q_SAHARA_EIGHTEEN
+[003.118]: 0x0000000d 0x00013000 0x00011000
+[003.125]: <=== Q_SAHARA_EIGHTEEN
+[003.125]: 0x0000000d 0x00024000 0x00000b7c
+[003.128]: <=== Q_SAHARA_EIGHTEEN
+[003.128]: 0x0000000d 0x00024b7c 0x0000496c
+[003.131]: <=== Q_SAHARA_EIGHTEEN
+[003.131]: 0x0000000d 0x000294e8 0x00001064
+[003.134]: <=== Q_SAHARA_EIGHTEEN
+[003.134]: 0x0000000d 0x0002a54c 0x00002400
+[003.141]: <=== Q_SAHARA_EIGHTEEN
+[003.141]: 0x0000000d 0x000301b0 0x00000040
+[003.144]: <=== Q_SAHARA_EIGHTEEN
+[003.144]: 0x0000000d 0x000301e4 0x00000120
+[003.147]: <=== Q_SAHARA_EIGHTEEN
+[003.147]: 0x0000000d 0x000e21b0 0x00002e20
+[003.159]: <=== Q_SAHARA_EIGHTEEN
+[003.159]: 0x0000000d 0x000311b0 0x00011000
+[003.165]: <=== Q_SAHARA_EIGHTEEN
+[003.165]: 0x0000000d 0x000421b0 0x00011000
+[003.171]: <=== Q_SAHARA_EIGHTEEN
+[003.171]: 0x0000000d 0x000531b0 0x00011000
+[003.176]: <=== Q_SAHARA_EIGHTEEN
+[003.177]: 0x0000000d 0x000641b0 0x00011000
+[003.182]: <=== Q_SAHARA_EIGHTEEN
+[003.182]: 0x0000000d 0x000751b0 0x00011000
+[003.187]: <=== Q_SAHARA_EIGHTEEN
+[003.187]: 0x0000000d 0x000861b0 0x00011000
+[003.193]: <=== Q_SAHARA_EIGHTEEN
+[003.193]: 0x0000000d 0x000971b0 0x00010000
+[003.199]: <=== Q_SAHARA_EIGHTEEN
+[003.199]: 0x0000000d 0x000a71b0 0x00010000
+[003.205]: <=== Q_SAHARA_EIGHTEEN
+[003.205]: 0x0000000d 0x000b71b0 0x00011000
+[003.210]: <=== Q_SAHARA_EIGHTEEN
+[003.210]: 0x0000000d 0x000c81b0 0x00002000
+[003.212]: <=== Q_SAHARA_EIGHTEEN
+[003.212]: 0x0000000d 0x000ca1b0 0x00011000
+[003.217]: <=== Q_SAHARA_EIGHTEEN
+[003.217]: 0x0000000d 0x000db1b0 0x00007000
+[003.224]: <=== Q_SAHARA_EIGHTEEN
+[003.224]: 0x0000000d 0x000e4fd0 0x00000040
+[003.227]: <=== Q_SAHARA_EIGHTEEN
+[003.227]: 0x0000000d 0x000e5004 0x000000e0
+[003.230]: <=== Q_SAHARA_EIGHTEEN
+[003.230]: 0x0000000d 0x00123fd0 0x00001478
+[003.234]: <=== Q_SAHARA_EIGHTEEN
+[003.235]: 0x0000000d 0x000e5fd0 0x00011000
+[003.240]: <=== Q_SAHARA_EIGHTEEN
+[003.240]: 0x0000000d 0x000f6fd0 0x00011000
+[003.245]: <=== Q_SAHARA_EIGHTEEN
+[003.245]: 0x0000000d 0x00107fd0 0x00008000
+[003.249]: <=== Q_SAHARA_EIGHTEEN
+[003.249]: 0x0000000d 0x0010ffd0 0x00008000
+[003.253]: <=== Q_SAHARA_EIGHTEEN
+[003.253]: 0x0000000d 0x00117fd0 0x0000c000
+[003.260]: <=== Q_SAHARA_EIGHTEEN
+[003.260]: 0x0000000d 0x00125448 0x00000040
+[003.263]: <=== Q_SAHARA_EIGHTEEN
+[003.263]: 0x0000000d 0x0012547c 0x00000120
+[003.266]: <=== Q_SAHARA_EIGHTEEN
+[003.266]: 0x0000000d 0x00152448 0x00001560
+[003.270]: <=== Q_SAHARA_EIGHTEEN
+[003.270]: 0x0000000d 0x0012559c 0x0000015c
+[003.272]: <=== Q_SAHARA_EIGHTEEN
+[003.272]: 0x0000000d 0x001256f8 0x00008804
+[003.276]: <=== Q_SAHARA_EIGHTEEN
+[003.276]: 0x0000000d 0x0012defc 0x00008804
+[003.280]: <=== Q_SAHARA_EIGHTEEN
+[003.280]: 0x0000000d 0x00136700 0x00008804
+[003.284]: <=== Q_SAHARA_EIGHTEEN
+[003.284]: 0x0000000d 0x0013ef04 0x00008804
+[003.289]: <=== Q_SAHARA_EIGHTEEN
+[003.289]: 0x0000000d 0x00147708 0x00003a8c
+[003.291]: <=== Q_SAHARA_EIGHTEEN
+[003.292]: 0x0000000d 0x0014b194 0x00007140
+[003.299]: <=== Q_SAHARA_FOUR
+[003.299]: q_image_id = 13, q_status = 0
+[003.299]: Q_SAHARA_FIVE ===>
+[003.301]: <=== Q_SAHARA_SIX
+[003.301]: q_image_tx_status = 1
+[003.301]: Successfully flash all images
+[003.301]: Sahara protocol completed
+[003.302]: find 'update/firehose/rawprogram_nand_p2K_b128K_update.xml'
+[003.302]: retrieve rawprogram namd file failed.
+[003.302]: find 'update/firehose/patch_p2K_b128K.xml'
+[003.556]: <log value="INFO: Binary build date: Jul  9 2026 @ 20:51:07" />
+[003.557]: <log value="INFO: Binary build date: Jul  9 2026 @ 20:51:07." />
+[003.559]: <log value="INFO: Chip serial num (0xaa5256ec) Chip ID (0x44c)" />
+[003.560]: <log value="INFO: Supported Functions (15):" />
+[003.562]: <log value="INFO: program" />
+[003.563]: <log value="INFO: read" />
+[003.564]: <log value="INFO: nop" />
+[003.565]: <log value="INFO: patch" />
+[003.567]: <log value="INFO: configure" />
+[003.568]: <log value="INFO: setbootablestoragedrive" />
+[003.570]: <log value="INFO: erase" />
+[003.571]: <log value="INFO: power" />
+[003.572]: <log value="INFO: firmwarewrite" />
+[003.574]: <log value="INFO: getstorageinfo" />
+[003.575]: <log value="INFO: benchmark" />
+[003.577]: <log value="INFO: emmc" />
+[003.578]: <log value="INFO: ufs" />
+[003.580]: <log value="INFO: fixgpt" />
+[003.581]: <log value="INFO: getsha256digest" />
+[003.582]: <log value="INFO: End of supported functions 15" />
+[007.307]: <configure MemoryName="nand" Verbose="0" AlwaysValidate="0" MaxDigestTableSizeInBytes="2048" MaxPayloadSizeToTargetInBytes="8192"  ZlpAwareHost="1" SkipStorageInit="0" />
+[007.308]: <log value="INFO: Calling handler for configure" />
+[007.310]: <log value="INFO: Storage type set to value nand" />
+[007.310]: <response value="ACK" MemoryName="nand" MinVersionSupported="1" Version="1" MaxPayloadSizeToTargetInBytes="8192" MaxPayloadSizeToTargetInBytesSupported="16384" MaxXMLSizeInBytes="4096" DateTime="Jul  9 2026 - 20:51:07" />
+[007.310]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="1920" physical_partition_number="0" start_sector="0"/>
+[007.311]: <log value="INFO: Calling handler for erase" />
+[011.321]: <log value="INFO: [286] Bad Block Check 0% complete." />
+[011.333]: <log value="INFO: [286] Bad Block Check 2% complete." />
+[011.344]: <log value="INFO: [286] Bad Block Check 4% complete." />
+[011.355]: <log value="INFO: [286] Bad Block Check 7% complete." />
+[011.367]: <log value="INFO: [286] Bad Block Check 9% complete." />
+[011.379]: <log value="INFO: [286] Bad Block Check 12% complete." />
+[011.390]: <log value="INFO: [286] Bad Block Check 14% complete." />
+[011.402]: <log value="INFO: [286] Bad Block Check 17% complete." />
+[011.414]: <log value="INFO: [286] Bad Block Check 19% complete." />
+[011.425]: <log value="INFO: [286] Bad Block Check 21% complete." />
+[011.437]: <log value="INFO: [286] Bad Block Check 24% complete." />
+[011.449]: <log value="INFO: [286] Bad Block Check 26% complete." />
+[011.461]: <log value="INFO: [286] Bad Block Check 29% complete." />
+[011.472]: <log value="INFO: [286] Bad Block Check 31% complete." />
+[011.484]: <log value="INFO: [286] Bad Block Check 34% complete." />
+[011.495]: <log value="INFO: [286] Bad Block Check 36% complete." />
+[011.507]: <log value="INFO: [286] Bad Block Check 39% complete." />
+[011.519]: <log value="INFO: [286] Bad Block Check 41% complete." />
+[011.530]: <log value="INFO: [286] Bad Block Check 43% complete." />
+[011.542]: <log value="INFO: [286] Bad Block Check 46% complete." />
+[011.553]: <log value="INFO: [286] Bad Block Check 48% complete." />
+[011.565]: <log value="INFO: [286] Bad Block Check 51% complete." />
+[011.577]: <log value="INFO: [286] Bad Block Check 53% complete." />
+[011.588]: <log value="INFO: [286] Bad Block Check 56% complete." />
+[011.600]: <log value="INFO: [286] Bad Block Check 58% complete." />
+[011.611]: <log value="INFO: [286] Bad Block Check 61% complete." />
+[011.623]: <log value="INFO: [286] Bad Block Check 63% complete." />
+[011.635]: <log value="INFO: [286] Bad Block Check 65% complete." />
+[011.646]: <log value="INFO: [286] Bad Block Check 68% complete." />
+[011.658]: <log value="INFO: [286] Bad Block Check 70% complete." />
+[011.670]: <log value="INFO: [286] Bad Block Check 73% complete." />
+[011.681]: <log value="INFO: [286] Bad Block Check 75% complete." />
+[011.693]: <log value="INFO: [286] Bad Block Check 78% complete." />
+[011.705]: <log value="INFO: [286] Bad Block Check 80% complete." />
+[011.716]: <log value="INFO: [286] Bad Block Check 83% complete." />
+[011.728]: <log value="INFO: [286] Bad Block Check 85% complete." />
+[011.740]: <log value="INFO: [286] Bad Block Check 87% complete." />
+[011.751]: <log value="INFO: [286] Bad Block Check 90% complete." />
+[011.763]: <log value="INFO: [286] Bad Block Check 92% complete." />
+[011.774]: <log value="INFO: [286] Bad Block Check 95% complete." />
+[011.786]: <log value="INFO: [286] Bad Block Check 97% complete." />
+[011.797]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.799]: <log value="INFO: Erasing start sector 0, num sectors 1920" />
+[011.800]: <log value="INFO: NAND Erase 0% complete." />
+[011.842]: <response value="ACK" rawmode="false" />
+[011.843]: <erase c_project_name="RG255CGL_VC" d_project_type="STD" e_project_version="RG255CGLABR01A05M4G_A0.302.01" vendor="quectel"/>
+[011.844]: <log value="INFO: Calling handler for erase" />
+[011.846]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.851]: <log value="INFO: [check_projectname_exist] magic1=0x57464C51, magic2=0x2D524556." />
+[011.853]: <log value="INFO: [check_projectname_exist] rawdata_version=V2.01." />
+[011.855]: <log value="INFO: [check_projectname_exist] project_name module=RG255CGL_VC." />
+[011.856]: <log value="INFO: [check_projectname_exist] project_version module=29,RG255CGLABR01A04M4G_A0.004.02." />
+[011.858]: <log value="INFO: [check_projectname_exist] project_version firmware=29,RG255CGLABR01A05M4G_A0.302.01." />
+[011.859]: <log value="INFO: [check_projectname_exist] project_type module=STD." />
+[011.860]: <log value="INFO: [ql_ati_version_compare] The position of RxxAxx [10:10]" />
+[011.862]: <log value="INFO: [check_projectname_exist] project version = RG255CGLABR01A05M4G_A0.302.01 ok!" />
+[011.863]: <response value="ACK" rawmode="false" />
+[011.863]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="640" physical_partition_number="0" start_sector="1920"/>
+[011.865]: <log value="INFO: Calling handler for erase" />
+[011.866]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.868]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.869]: <log value="INFO: Erasing start sector 1920, num sectors 640" />
+[011.871]: <log value="INFO: NAND Erase 0% complete." />
+[011.883]: <response value="ACK" rawmode="false" />
+[011.883]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="1024" physical_partition_number="0" start_sector="15936"/>
+[011.885]: <log value="INFO: Calling handler for erase" />
+[011.886]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.887]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.889]: <log value="INFO: Erasing start sector 15936, num sectors 1024" />
+[011.890]: <log value="INFO: NAND Erase 0% complete." />
+[011.912]: <response value="ACK" rawmode="false" />
+[011.912]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="16960"/>
+[011.913]: <log value="INFO: Calling handler for erase" />
+[011.914]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.915]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.917]: <log value="INFO: Erasing start sector 16960, num sectors 256" />
+[011.918]: <log value="INFO: NAND Erase 0% complete." />
+[011.923]: <response value="ACK" rawmode="false" />
+[011.923]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="576" physical_partition_number="0" start_sector="17216"/>
+[011.924]: <log value="INFO: Calling handler for erase" />
+[011.926]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.927]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.929]: <log value="INFO: Erasing start sector 17216, num sectors 576" />
+[011.930]: <log value="INFO: NAND Erase 0% complete." />
+[011.942]: <response value="ACK" rawmode="false" />
+[011.942]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="384" physical_partition_number="0" start_sector="17792"/>
+[011.943]: <log value="INFO: Calling handler for erase" />
+[011.944]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.946]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.947]: <log value="INFO: Erasing start sector 17792, num sectors 384" />
+[011.949]: <log value="INFO: NAND Erase 0% complete." />
+[011.956]: <response value="ACK" rawmode="false" />
+[011.956]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="18432"/>
+[011.957]: <log value="INFO: Calling handler for erase" />
+[011.959]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.960]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.962]: <log value="INFO: Erasing start sector 18432, num sectors 256" />
+[011.963]: <log value="INFO: NAND Erase 0% complete." />
+[011.968]: <response value="ACK" rawmode="false" />
+[011.968]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="320" physical_partition_number="0" start_sector="18688"/>
+[011.969]: <log value="INFO: Calling handler for erase" />
+[011.970]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.974]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.975]: <log value="INFO: Erasing start sector 18688, num sectors 320" />
+[011.976]: <log value="INFO: NAND Erase 0% complete." />
+[011.982]: <response value="ACK" rawmode="false" />
+[011.982]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="512" physical_partition_number="0" start_sector="19008"/>
+[011.983]: <log value="INFO: Calling handler for erase" />
+[011.984]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[011.986]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[011.987]: <log value="INFO: Erasing start sector 19008, num sectors 512" />
+[011.989]: <log value="INFO: NAND Erase 0% complete." />
+[011.999]: <response value="ACK" rawmode="false" />
+[011.999]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="19776"/>
+[012.001]: <log value="INFO: Calling handler for erase" />
+[012.002]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.004]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.005]: <log value="INFO: Erasing start sector 19776, num sectors 256" />
+[012.007]: <log value="INFO: NAND Erase 0% complete." />
+[012.011]: <response value="ACK" rawmode="false" />
+[012.011]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="384" physical_partition_number="0" start_sector="20288"/>
+[012.012]: <log value="INFO: Calling handler for erase" />
+[012.014]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.015]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.017]: <log value="INFO: Erasing start sector 20288, num sectors 384" />
+[012.018]: <log value="INFO: NAND Erase 0% complete." />
+[012.026]: <response value="ACK" rawmode="false" />
+[012.026]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="20672"/>
+[012.027]: <log value="INFO: Calling handler for erase" />
+[012.028]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.030]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.031]: <log value="INFO: Erasing start sector 20672, num sectors 256" />
+[012.033]: <log value="INFO: NAND Erase 0% complete." />
+[012.037]: <response value="ACK" rawmode="false" />
+[012.037]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="512" physical_partition_number="0" start_sector="20928"/>
+[012.038]: <log value="INFO: Calling handler for erase" />
+[012.039]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.041]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.042]: <log value="INFO: Erasing start sector 20928, num sectors 512" />
+[012.044]: <log value="INFO: NAND Erase 0% complete." />
+[012.054]: <response value="ACK" rawmode="false" />
+[012.054]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="1792" physical_partition_number="0" start_sector="21440"/>
+[012.055]: <log value="INFO: Calling handler for erase" />
+[012.058]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.058]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.060]: <log value="INFO: Erasing start sector 21440, num sectors 1792" />
+[012.061]: <log value="INFO: NAND Erase 0% complete." />
+[012.100]: <response value="ACK" rawmode="false" />
+[012.100]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="6272" physical_partition_number="0" start_sector="23232"/>
+[012.102]: <log value="INFO: Calling handler for erase" />
+[012.104]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.106]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.107]: <log value="INFO: Erasing start sector 23232, num sectors 6272" />
+[012.108]: <log value="INFO: NAND Erase 0% complete." />
+[012.247]: <response value="ACK" rawmode="false" />
+[012.247]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="37376" physical_partition_number="0" start_sector="36416"/>
+[012.248]: <log value="INFO: Calling handler for erase" />
+[012.250]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[012.251]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[012.253]: <log value="INFO: Erasing start sector 36416, num sectors 37376" />
+[012.255]: <log value="INFO: NAND Erase 0% complete." />
+[012.397]: <log value="INFO: NAND Erase 2% complete." />
+[012.540]: <log value="INFO: NAND Erase 5% complete." />
+[012.682]: <log value="INFO: NAND Erase 8% complete." />
+[012.824]: <log value="INFO: NAND Erase 11% complete." />
+[012.968]: <log value="INFO: NAND Erase 14% complete." />
+[013.086]: <response value="ACK" rawmode="false" />
+[013.086]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="6272" physical_partition_number="0" start_sector="79232"/>
+[013.088]: <log value="INFO: Calling handler for erase" />
+[013.089]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.091]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.093]: <log value="INFO: Erasing start sector 79232, num sectors 6272" />
+[013.094]: <log value="INFO: NAND Erase 0% complete." />
+[013.232]: <response value="ACK" rawmode="false" />
+[013.233]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="12288" physical_partition_number="0" start_sector="85504"/>
+[013.234]: <log value="INFO: Calling handler for erase" />
+[013.235]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.236]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.237]: <log value="INFO: Erasing start sector 85504, num sectors 12288" />
+[013.239]: <log value="INFO: NAND Erase 0% complete." />
+[013.382]: <log value="INFO: NAND Erase 3% complete." />
+[013.512]: <response value="ACK" rawmode="false" />
+[013.512]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="98048"/>
+[013.514]: <log value="INFO: Calling handler for erase" />
+[013.514]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.516]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.517]: <log value="INFO: Erasing start sector 98048, num sectors 256" />
+[013.519]: <log value="INFO: NAND Erase 0% complete." />
+[013.523]: <response value="ACK" rawmode="false" />
+[013.523]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="98304"/>
+[013.524]: <log value="INFO: Calling handler for erase" />
+[013.525]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.527]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.528]: <log value="INFO: Erasing start sector 98304, num sectors 256" />
+[013.530]: <log value="INFO: NAND Erase 0% complete." />
+[013.534]: <response value="ACK" rawmode="false" />
+[013.535]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="98560"/>
+[013.536]: <log value="INFO: Calling handler for erase" />
+[013.538]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.539]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.541]: <log value="INFO: Erasing start sector 98560, num sectors 256" />
+[013.542]: <log value="INFO: NAND Erase 0% complete." />
+[013.546]: <response value="ACK" rawmode="false" />
+[013.546]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="256" physical_partition_number="0" start_sector="98816"/>
+[013.548]: <log value="INFO: Calling handler for erase" />
+[013.549]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.550]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.552]: <log value="INFO: Erasing start sector 98816, num sectors 256" />
+[013.553]: <log value="INFO: NAND Erase 0% complete." />
+[013.558]: <response value="ACK" rawmode="false" />
+[013.558]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="55168" physical_partition_number="0" start_sector="99072"/>
+[013.560]: <log value="INFO: Calling handler for erase" />
+[013.561]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[013.562]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[013.564]: <log value="INFO: Erasing start sector 99072, num sectors 55168" />
+[013.565]: <log value="INFO: NAND Erase 0% complete." />
+[013.709]: <log value="INFO: NAND Erase 3% complete." />
+[013.851]: <log value="INFO: NAND Erase 7% complete." />
+[013.993]: <log value="INFO: NAND Erase 11% complete." />
+[014.136]: <log value="INFO: NAND Erase 15% complete." />
+[014.279]: <log value="INFO: NAND Erase 19% complete." />
+[014.421]: <log value="INFO: NAND Erase 23% complete." />
+[014.564]: <log value="INFO: NAND Erase 27% complete." />
+[014.707]: <log value="INFO: NAND Erase 31% complete." />
+[014.794]: <response value="ACK" rawmode="false" />
+[014.794]: <erase PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" num_partition_sectors="107904" physical_partition_number="0" start_sector="154240"/>
+[014.797]: <log value="INFO: Calling handler for erase" />
+[014.799]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[014.801]: <log value="INFO: [check_projectname_exist] Invalid e_project_version" />
+[014.802]: <log value="INFO: Erasing start sector 154240, num sectors 107904" />
+[014.804]: <log value="INFO: NAND Erase 0% complete." />
+[014.947]: <log value="INFO: NAND Erase 5% complete." />
+[015.089]: <log value="INFO: NAND Erase 11% complete." />
+[015.231]: <log value="INFO: NAND Erase 17% complete." />
+[015.374]: <log value="INFO: NAND Erase 23% complete." />
+[015.517]: <log value="INFO: NAND Erase 29% complete." />
+[015.659]: <log value="INFO: NAND Erase 35% complete." />
+[015.802]: <log value="INFO: NAND Erase 41% complete." />
+[015.945]: <log value="INFO: NAND Erase 47% complete." />
+[016.087]: <log value="INFO: NAND Erase 53% complete." />
+[016.229]: <log value="INFO: NAND Erase 59% complete." />
+[016.372]: <log value="INFO: NAND Erase 65% complete." />
+[016.515]: <log value="INFO: NAND Erase 71% complete." />
+[016.657]: <log value="INFO: NAND Erase 77% complete." />
+[016.800]: <log value="INFO: NAND Erase 83% complete." />
+[016.943]: <log value="INFO: NAND Erase 88% complete." />
+[017.085]: <log value="INFO: NAND Erase 94% complete." />
+[017.206]: <response value="ACK" rawmode="false" />
+[017.207]: <program PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" filename="partition_complete_p2K_b128K.mbn" num_partition_sectors="4" physical_partition_number="0" start_sector="1920"/>
+[017.209]: <log value="INFO: Calling handler for program" />
+[017.212]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[017.214]: <response value="ACK" rawmode="true" />
+[017.214]: send partition_complete_p2K_b128K.mbn, filesize=8192
+.
+[017.216]: upgrade progress 0% 8192/138994712
+[017.216]: send finished
+[017.219]: <response value="ACK" rawmode="false" />
+[017.219]: <program PAGES_PER_BLOCK="64" SECTOR_SIZE_IN_BYTES="2048" filename="..\tz.mbn" num_partition_sectors="601" physical_partition_number="0" start_sector="15936"/>
+[017.221]: <log value="INFO: Calling handler for program" />
+[017.222]: <log value="INFO: NAND was previously open, returning existing handle 0." />
+[017.224]: <response value="ACK" rawmode="true" />
+[017.224]: send ../tz.mbn, filesize=1228884
+.[017.237]: <log value="ERROR: [973] invalid params passed ." />
+[017.239]: <log value="ERROR: Write Failed sector 15952, size 0 result 0" />
+.
+[017.451]: upgrade progress 0% 1239040/138994712
+[017.451]: send finished
+[017.451]: <response value="NAK" rawmode="false" />
+[017.451]: response should be ACK
+[017.451]: firehose_protocol.c fh_process_program 1162 fail
+[017.451]: firehose_protocol.c firehose_main 1408 fail
+[017.455]: Upgrade module failed.

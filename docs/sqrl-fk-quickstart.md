@@ -24,11 +24,14 @@ bitstream") is ready-made: [prebuilt/sqrl-fk33/a3](../prebuilt/sqrl-fk33/a3/READ
   programming interface (JTAG) built in behind that port; no separate programmer is needed. It is used once, in
   step 1, to put the image into the card's memory; after that the card loads it by itself at every power-on, and the
   cable can come off.
-- **Vivado, to load the image (step 1 only)**: any edition and version, for example the free **Vivado Lab Edition**
-  (from AMD's website: Downloads, "Vivado Lab Solutions"; it needs a free AMD account). Install it into the default
-  folder with the cable drivers ticked. A Vivado you already have works too; the scripts find it in C:\Xilinx or
-  C:\AMDDesignTools (Windows), /tools/Xilinx or /opt/Xilinx (Linux). (Only building the image yourself needs
-  Vivado 2019.2.)
+- **A program to load the image (step 1 only)**, one of:
+  - **Vivado**, any edition and version, for example the free **Vivado Lab Edition** (from AMD's website: Downloads,
+    "Vivado Lab Solutions"; it needs a free AMD account). Install it into the default folder with the cable drivers
+    ticked. A Vivado you already have works too; the scripts find it in C:\Xilinx or C:\AMDDesignTools (Windows),
+    /tools/Xilinx or /opt/Xilinx (Linux). (Only building the image yourself needs Vivado 2019.2.)
+  - **openFPGALoader**, a small open-source programmer, if you'd rather not install Vivado (a few GB). On Windows it
+    comes with this repository; on Linux a script builds it. It's also faster (about 5 minutes instead of 10-17).
+    Setup: [boards/sqrl-fk/openfpgaloader/README.md](../boards/sqrl-fk/openfpgaloader/README.md).
 - **Python 3.10 or later** (3.12 or 3.13 recommended). Windows: from [python.org](https://www.python.org/downloads/),
   tick "Add python.exe to PATH" in the installer. Linux: your distribution's `python3`.
 - **About 30 GB of free disk** and an internet connection (the models download in step 3; 9B alone is 18 GB).
@@ -44,6 +47,7 @@ administrators use it). Each one waits for a key press at the end, so you can re
 | Step | Double-click | What it does | How long |
 |---|---|---|---|
 | 1 | `boards\sqrl-fk\windows\1-flash-fk33.cmd` (FK33) or `boards\sqrl-fk\windows\1-flash-fk35.cmd` (FK35) | writes the openTPU image into the card's flash memory over the micro-USB cable, then brings the card back in Windows | about 10 minutes; **once** |
+| 1 without Vivado | `boards\sqrl-fk\windows\1-flash-fk33-openfpgaloader.cmd` (FK33) or `...\1-flash-fk35-openfpgaloader.cmd` (FK35) | the same with openFPGALoader. Once before: the WinUSB driver on the card's USB port with Zadig ([how](../boards/sqrl-fk/openfpgaloader/README.md#windows)) | about 5 minutes; **once** |
 | | | then **shut the PC down and start it again** (a full shutdown, not "Restart") | |
 | 2 | `boards\sqrl-fk\windows\2-install-driver.cmd` | installs the card's driver (`prebuilt\sqrlfk-windows\2.1`). The first time it turns on Windows' "test signing" mode, which this driver needs, and asks you to restart and run it again | a minute; **once** |
 | 3 | `boards\sqrl-fk\windows\3-setup.cmd` | sets up Python for the models and downloads two: Qwen3.5-0.8B (for the test) and Qwen3.5-9B | 15-60 minutes (the downloads); **once** |
@@ -53,7 +57,10 @@ administrators use it). Each one waits for a key press at the end, so you can re
 **Step 1 in more detail.** The script finds the card's USB programming port by itself and leaves any other
 programming cables on the PC alone. It prints `card back: ... PCIe Gen3 x4` (FK35: Gen4) when it is done. With
 several cards connected by USB it stops and asks you to choose one: run it from a terminal with
-`-Target <name>` (part of the name it lists, e.g. `1-flash-fk33.cmd -Target 153300001975A`).
+`-Target <name>` (part of the name it lists, e.g. `1-flash-fk33.cmd -Target 153300001975A`). The openFPGALoader
+scripts take `-Serial <USB serial>` instead (e.g. `-Serial 153300001975`). They need the card's USB port on the WinUSB
+driver, while Vivado needs FTDI's: to switch back for Vivado, run
+`powershell -ExecutionPolicy Bypass -File boards\sqrl-fk\openfpgaloader\jtag_driver.ps1 -Ftdi` as administrator.
 
 **Step 2 in more detail.** Windows only loads drivers signed by Microsoft, unless "test signing" is on; this driver is
 signed with a test certificate. Test signing requires **Secure Boot off**: enter the PC's firmware setup while it
@@ -95,10 +102,14 @@ sudo apt install python3-venv git build-essential patch dkms linux-headers-$(una
 
 and Vivado's USB cable drivers (once, as root, from Vivado's folder, e.g. for Lab Edition 2019.2:
 `sudo /tools/Xilinx/Vivado_Lab/2019.2/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers`).
+Without Vivado, build openFPGALoader instead (once; the packages it needs:
+[boards/sqrl-fk/openfpgaloader/README.md](../boards/sqrl-fk/openfpgaloader/README.md#linux)):
+`bash boards/sqrl-fk/openfpgaloader/build.sh`.
 
 | Step | Type | What it does | How long |
 |---|---|---|---|
 | 1 | `bash boards/sqrl-fk/linux/1-flash-fk33.sh` (FK33) or `bash boards/sqrl-fk/linux/1-flash-fk35.sh` (FK35) | writes the openTPU image into the card's flash memory over the micro-USB cable | about 10 minutes; **once** |
+| 1 without Vivado | `bash boards/sqrl-fk/linux/1-flash-fk33-openfpgaloader.sh` (FK33) or `...-fk35-openfpgaloader.sh` (FK35) | the same with openFPGALoader (asks for your password unless its udev rule is installed) | about 5 minutes; **once** |
 | | | then **power the PC off and on** | |
 | 2 | `bash boards/sqrl-fk/linux/2-setup.sh` | sets up Python (`build/venv-linux`), installs the card's driver (Xilinx's XDMA driver, asks for your password) and downloads Qwen3.5-0.8B and Qwen3.5-9B | 15-60 minutes; **once** |
 | 3 | `bash boards/sqrl-fk/linux/3-selftest.sh` | checks the card: every line PASS, the last one **ALL PASS** | 2 minutes |
@@ -230,6 +241,10 @@ chat (step 5 on Windows, 4 on Linux). Avoid sleep and hibernation while you use 
 | step 1: `Vivado not found` | install Vivado Lab Edition (any version) into its default folder, or tell the script where Vivado is: `-Vivado <path to vivado.bat>` (Windows), `VIVADO=<path>` (Linux) |
 | step 1: `... targets: '' (want exactly one ...)` | Vivado does not see the card: check the micro-USB cable at both ends (a charge-only cable carries no data: try another), that the PC is on, and that Vivado's cable drivers are installed |
 | step 1 on an FK33: warning "Incorrect bitstream assigned to device" | harmless: the FK33s are engineering-sample chips, the script allows that |
+| step 1 with openFPGALoader (Windows): "the card's JTAG has FTDI's driver" | put WinUSB on it with Zadig: Options > List All Devices, **SQRL FK (Interface 0)**, WinUSB, Replace Driver |
+| step 1 with openFPGALoader: `unable to open ftdi device` | the micro-USB cable (see above); on Windows, Zadig's WinUSB driver on Interface 0 (not 1); on Linux, run it with sudo or install openFPGALoader's udev rule |
+| step 1 with openFPGALoader: "does not know the sqrl_fk33 board" | an older openFPGALoader was found first: use `prebuilt\openfpgaloader\windows\openFPGALoader.exe` (Windows) or `bash boards/sqrl-fk/openfpgaloader/build.sh` (Linux) |
+| Vivado no longer sees the card after using openFPGALoader | the card's USB port still has WinUSB: `jtag_driver.ps1 -Ftdi` (administrator) gives it back FTDI's driver |
 | step 2: "Windows refused" / test signing does not turn on | Secure Boot is still on: switch it off in the firmware setup |
 | step 4 or 5: "cannot open the SQRL FK board" | the driver is not installed (step 2), or the window was not allowed administrator rights |
 | step 4: `registers read 0xffffffff` or `link` FAIL | the PC has not seen the card since it was flashed: shut the PC down fully and start it again |

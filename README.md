@@ -21,11 +21,13 @@ to other programs as an OpenAI-compatible API on port 8000.
 
 **[docs/sqrl-fk-quickstart.md](docs/sqrl-fk-quickstart.md)** walks through it for non-programmers. You need the card in a
 physical x16 slot (it works on fewer lanes), a micro-USB cable to the card (its built-in JTAG, for step 1 only), any
-Vivado or the free Vivado Lab Edition (for step 1 only), Python 3.10 or later and about 30 GB of disk.
+Vivado, the free Vivado Lab Edition or openFPGALoader (for step 1 only; included for Windows,
+[boards/sqrl-fk/openfpgaloader](boards/sqrl-fk/openfpgaloader/README.md)), Python 3.10 or later and about 30 GB of disk.
 
 | Step | Windows (double-click) | Linux (`bash ...` in this folder) |
 |---|---|---|
 | 1. flash the card (once) | `boards\sqrl-fk\windows\1-flash-fk33.cmd` or `1-flash-fk35.cmd` | `boards/sqrl-fk/linux/1-flash-fk33.sh` or `1-flash-fk35.sh` |
+| 1. without Vivado | `boards\sqrl-fk\windows\1-flash-fk33-openfpgaloader.cmd` or `...-fk35-...` | `boards/sqrl-fk/linux/1-flash-fk33-openfpgaloader.sh` or `...-fk35-...` |
 | 2. driver (once) | `boards\sqrl-fk\windows\2-install-driver.cmd` | (in step 3) |
 | 3. Python and models (once) | `boards\sqrl-fk\windows\3-setup.cmd` | `boards/sqrl-fk/linux/2-setup.sh` |
 | 4. check the card | `boards\sqrl-fk\windows\4-selftest.cmd` | `boards/sqrl-fk/linux/3-selftest.sh` |

@@ -187,7 +187,12 @@ x4: an x4-wired x16 slot here); fewer lanes slow the host's transfers, not the c
 Step scripts for each part, Windows and Linux, are in `boards/sqrl-fk/windows/*.cmd` and `boards/sqrl-fk/linux/*.sh`
 (flash a prebuilt image, the driver, Python and models, the self-test, chat, serve, monitor):
 [sqrl-fk-quickstart.md](sqrl-fk-quickstart.md). `boards/sqrl-fk/scripts/fk_flash.tcl` flashes a prebuilt image with
-Vivado (Lab) 2019.2 on either.
+any Vivado (Lab) on either. Without Vivado, `1-flash-fk33-openfpgaloader.cmd` / `.sh` (and `fk35`) use openFPGALoader
+with [boards/sqrl-fk/openfpgaloader](../boards/sqrl-fk/openfpgaloader/README.md)'s patch. The patch adds the xcvu35p,
+fixes the xcvu33p's JTAG opcodes, and allows both QSPI flashes with an SPI bridge per part. On Windows the card's
+FT2232H needs WinUSB (Zadig) for it. The FK33 a3 image written that way took 4 min 45 s for both flashes with the
+read-back verify, against Vivado's 10-17 minutes. The card came back on PCIe at Gen3 x4 without a restart, and the
+self-test passed.
 
 ### Windows host
 

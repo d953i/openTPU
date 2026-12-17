@@ -14,6 +14,7 @@ In short, one script per step:
 | Step | Windows (double-click) | Linux (`bash ...` in the repository) |
 |---|---|---|
 | 1. flash the card (once) | `boards\sqrl-fk\windows\1-flash-fk33.cmd` | `boards/sqrl-fk/linux/1-flash-fk33.sh` |
+| 1. without Vivado | `boards\sqrl-fk\windows\1-flash-fk33-openfpgaloader.cmd` | `boards/sqrl-fk/linux/1-flash-fk33-openfpgaloader.sh` |
 | 2. driver (once) | `boards\sqrl-fk\windows\2-install-driver.cmd` | (in step 3) |
 | 3. Python and models (once) | `boards\sqrl-fk\windows\3-setup.cmd` | `boards/sqrl-fk/linux/2-setup.sh` |
 | 4. check the card | `boards\sqrl-fk\windows\4-selftest.cmd` | `boards/sqrl-fk/linux/3-selftest.sh` |
